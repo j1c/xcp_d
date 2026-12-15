@@ -492,6 +492,7 @@ class DenoiseNifti(NilearnBaseInterface, SimpleInterface):
             runtime.cwd,
             'filtered_denoised.nii.gz',
         )
+        denoised_interpolated_bold = denoised_interpolated_bold.astype('float32', copy=False)
         filtered_denoised_img = masking.unmask(
             X=denoised_interpolated_bold,
             mask_img=self.inputs.mask,
